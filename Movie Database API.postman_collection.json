@@ -1,6 +1,6 @@
 {
 	"info": {
-		"_postman_id": "2111460b-d580-42a7-b95d-9ddd54728d40",
+		"_postman_id": "1495253b-a742-452f-86cd-492a4700b9da",
 		"name": "Movie Database API",
 		"schema": "https://schema.getpostman.com/json/collection/v2.0.0/collection.json",
 		"_exporter_id": "40121703"
@@ -16,7 +16,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "[\r\n    {\"name\": \"Action\"},\r\n    {\"name\": \"Drama\"},\r\n    {\"name\": \"Comedy\"},\r\n    {\"name\": \"Science Fiction\"},\r\n    {\"name\": \"Adventure\"}\r\n]",
+							"raw": "{\r\n    \"name\": \"Fantasy\",\r\n    \"movies\": []\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -52,14 +52,14 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"name\": \"Drama\",\r\n    \"movies\": [{\"id\": 1}]\r\n}",
+							"raw": "{\r\n    \"name\": \"Romance\",\r\n    \"movies\": [{\"id\": 1}]\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
 								}
 							}
 						},
-						"url": "http://localhost:8080/api/genres/5"
+						"url": "http://localhost:8080/api/genres/6"
 					},
 					"response": []
 				},
@@ -68,7 +68,7 @@
 					"request": {
 						"method": "DELETE",
 						"header": [],
-						"url": "http://localhost:8080/api/genres/21"
+						"url": "http://localhost:8080/api/genres/7"
 					},
 					"response": []
 				},
@@ -111,7 +111,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "[\r\n  {\r\n    \"title\": \"Forrest Gump\",\r\n    \"release_year\": 1994,\r\n    \"release_date\": \"1994-07-06\"\r\n  }\r\n]\r\n",
+							"raw": "{\r\n    \"title\": \"Sweeney Todd\",\r\n    \"releaseYear\": 2007,\r\n    \"duration\": 116,\r\n    \"actors\": [{\"id\": 7}, {\"id\": 6}],\r\n    \"genres\": [{\"id\": 3}, {\"id\": 5}]\r\n}\r\n",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -144,7 +144,8 @@
 					"name": "Get (Genre) Request",
 					"request": {
 						"method": "GET",
-						"header": []
+						"header": [],
+						"url": ""
 					},
 					"response": []
 				},
@@ -152,7 +153,8 @@
 					"name": "Get (Actor-Movie) Request",
 					"request": {
 						"method": "GET",
-						"header": []
+						"header": [],
+						"url": ""
 					},
 					"response": []
 				},
@@ -160,7 +162,8 @@
 					"name": "Get (Year) Request",
 					"request": {
 						"method": "GET",
-						"header": []
+						"header": [],
+						"url": ""
 					},
 					"response": []
 				},
@@ -168,7 +171,8 @@
 					"name": "Get (Title) Request",
 					"request": {
 						"method": "GET",
-						"header": []
+						"header": [],
+						"url": ""
 					},
 					"response": []
 				},
@@ -177,7 +181,16 @@
 					"request": {
 						"method": "PATCH",
 						"header": [],
-						"url": "http://localhost:8080/api/movies/19"
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"title\": \"Howls Moving Castle\",\r\n    \"releaseYear\": 2004,\r\n    \"duration\": 119,\r\n    \"actors\": [{\"id\": 3}, {\"id\": 4}],\r\n    \"genres\": [{\"id\": 4}, {\"id\": 6}]\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "http://localhost:8080/api/movies/21"
 					},
 					"response": []
 				},
@@ -186,7 +199,7 @@
 					"request": {
 						"method": "DELETE",
 						"header": [],
-						"url": "http://localhost:8080/api/movies/1"
+						"url": "http://localhost:8080/api/movies/7"
 					},
 					"response": []
 				},
@@ -229,7 +242,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "[\r\n    {\"name\": \"Tom Hanks\", \"birthDate\": \"1956-07-09\"},\r\n    {\"name\": \"Robert Downey Jr.\", \"birthDate\": \"1965-04-04\"},\r\n    {\"name\": \"Scarlett Johansson\", \"birthDate\": \"1984-11-22\"},\r\n    {\"name\": \"Leonardo DiCaprio\", \"birthDate\": \"1974-11-11\"},\r\n    {\"name\": \"Morgan Freeman\", \"birthDate\": \"1937-06-01\"},\r\n    {\"name\": \"Matt Damon\", \"birthDate\": \"1970-10-08\"},\r\n    {\"name\": \"Jennifer Lawrence\", \"birthDate\": \"1990-08-15\"},\r\n    {\"name\": \"Chris Hemsworth\", \"birthDate\": \"1983-08-11\"},\r\n    {\"name\": \"Brad Pitt\", \"birthDate\": \"1963-12-18\"},\r\n    {\"name\": \"Will Smith\", \"birthDate\": \"1968-09-25\"},\r\n    {\"name\": \"Charlize Theron\", \"birthDate\": \"1975-08-07\"},\r\n    {\"name\": \"Ryan Gosling\", \"birthDate\": \"1980-11-12\"},\r\n    {\"name\": \"Chris Pratt\", \"birthDate\": \"1979-06-21\"},\r\n    {\"name\": \"Emma Stone\", \"birthDate\": \"1988-11-06\"},\r\n    {\"name\": \"Mark Ruffalo\", \"birthDate\": \"1967-11-22\"}\r\n]\r\n",
+							"raw": "{\r\n    \"name\": \"Jack Nicholson\",\r\n    \"birthDate\": \"1937-04-22\",\r\n    \"movies\": []\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -262,7 +275,8 @@
 					"name": "Get (Name) Request",
 					"request": {
 						"method": "GET",
-						"header": []
+						"header": [],
+						"url": ""
 					},
 					"response": []
 				},
@@ -270,7 +284,8 @@
 					"name": "Get (Movies) Request",
 					"request": {
 						"method": "GET",
-						"header": []
+						"header": [],
+						"url": ""
 					},
 					"response": []
 				},
@@ -279,7 +294,16 @@
 					"request": {
 						"method": "PATCH",
 						"header": [],
-						"url": "http://localhost:8080/api/actors"
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"name\": \"Emma Watson\",\r\n    \"birthDate\": \"1990-04-15\",\r\n    \"movies\": []\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "http://localhost:8080/api/actors/16"
 					},
 					"response": []
 				},
@@ -288,7 +312,7 @@
 					"request": {
 						"method": "DELETE",
 						"header": [],
-						"url": "http://localhost:8080/api/actors"
+						"url": "http://localhost:8080/api/actors/7"
 					},
 					"response": []
 				},
@@ -328,7 +352,29 @@
 					"name": "Custom Pagination",
 					"request": {
 						"method": "GET",
-						"header": []
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/actors?page=0&size=5",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"actors"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "0"
+								},
+								{
+									"key": "size",
+									"value": "5"
+								}
+							]
+						}
 					},
 					"response": []
 				}
